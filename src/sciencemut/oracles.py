@@ -16,6 +16,7 @@ ASSERT_FUNCS = {
     "assert_allclose", "assert_array_almost_equal", "assert_almost_equal", "assert_equal",
     "assert_array_equal", "assert_approx_equal", "assert_array_almost_equal_nulp",
     "assertAlmostEqual", "assertEqual", "allclose", "isclose",
+    "assert_close", "assert_tensor_equal",
 }
 PROPERTY_CALLS = {"isfinite", "isinstance", "len", "all", "any", "isnan", "issubdtype", "callable", "hasattr"}
 ANALYTIC_NAMES = {"pi", "e", "inf", "sqrt", "exp", "log", "cos", "sin", "tan", "arctan", "atan", "zeros",
@@ -100,7 +101,7 @@ def _expected_side(stmt: ast.AST):
             return None, None
         if isinstance(t, ast.Call):
             name = getattr(t.func, "attr", getattr(t.func, "id", ""))
-            if name in ("allclose", "isclose", "array_equal") and len(t.args) >= 2:
+            if name in ("allclose", "isclose", "array_equal", "equal", "assert_close") and len(t.args) >= 2:
                 return t.args[0], t.args[1]
         return None, None
     if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):

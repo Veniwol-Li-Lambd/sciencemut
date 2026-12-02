@@ -85,3 +85,12 @@ def test_mutate_fixture_finds_survivors():
 def test_cli_operators(capsys):
     assert main(["operators"]) == 0
     assert "angle-units" in capsys.readouterr().out
+
+
+def test_oracles_recognises_torch_asserts(tmp_path):
+    from sciencemut.oracles import _expected_side
+    import ast
+    for src in ("torch.testing.assert_close(out, ref)", "assert torch.equal(out, ref)"):
+        stmt = ast.parse(src).body[0]
+        actual, expected = _expected_side(stmt)
+        assert actual is not None and expected is not None, src
